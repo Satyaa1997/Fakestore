@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <title>Document</title>
+    <script>
+        function ApplyClick(){
+            document.getElementById("detailsContainer").style.display="block";
+            document.getElementById("lblName").textContent = document.getElementById("txtName").value;
+            document.getElementById("lblBrand").textContent = document.getElementById("lstBrand").value;
+            document.getElementById("lblMfd").textContent = document.getElementById("txtMfd").value;
+            document.getElementById("lblRating").textContent = document.getElementById("rangeRating").value;
+        }
+    </script>
+</head>
+<body class="container-fluid">
+    <nav>
+        <button data-bs-toggle="offcanvas" data-bs-target="#filter" class="bi bi-justify btn bg-black text-warning mt-2">Amazon</button>
+        <div class="offcanvas offcanvas-start" id="filter">
+           <div class="offcanvas-header">
+            <h3>Search Product</h3>
+            <button class="btn btn-close" data-bs-dismiss="offcanvas"></button>
+           </div>
+           <div class="offcanvas-body">
+              <dl>
+                <dt>Name</dt>
+                <dd><input class="form-control" type="text" id="txtName"></dd>
+                <dt>Brand</dt>
+                <dd>
+                    <select class="form-select" id="lstBrand">
+                        <option>Select Brand</option>
+                        <option>Apple</option>
+                        <option>SAMSUNG</option>
+                        <option>OPPO</option>
+                        <option>One Plus</option>
+                    </select>
+                </dd>
+                <dt>Manufactured</dt>
+                <dd>
+                    <input class="form-control" type="month" id="txtMfd">
+                </dd>
+                <dt>Rating</dt>
+                <dd>
+                   <div>
+                       <span>1</span> <input id="rangeRating" class="form-range w-75" value="1" type="range" min="1" max="5" id="txtRate" > <span>5</span> 
+                   </div>
+                </dd>
+                <button onclick="ApplyClick()" data-bs-dismiss="offcanvas" class="btn btn-primary w-100">Apply Filter</button>
+              </dl>
+           </div>
+        </div>
+    </nav>
+    <section class="row mt-4">
+        <div class="col-4">
+
+        </div>
+        <div class="col-8" style="display: none;" id="detailsContainer">
+            <div>
+                <h3>Filter Details</h3>
+                <dl>
+                    <dt>Product Name</dt>
+                    <dd id="lblName"></dd>
+                    <dt>Brand Name</dt>
+                    <dd id="lblBrand"></dd>
+                    <dt>Manufactured</dt>
+                    <dd id="lblMfd"></dd>
+                    <dt>Rating</dt>
+                    <dd><span id="lblRating" class="badge bg-success rounded bi bi-star-fill"></span></dd>
+                </dl>
+            </div>
+        </div>
+
+    </section>
+    
+</body>
+</html>

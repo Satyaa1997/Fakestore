@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <title>Fakestore</title>
+    <script>
+        
+
+        function LoadCategory(){
+          fetch("https://fakestoreapi.com/products/categories")
+          .then(function(response){
+            return response.json();
+          })
+          .then(function(categories){
+            categories.unshift("all");
+            categories.map(function(category){
+                var option = document.createElement("option");
+                option.value = category;
+                option.text = category.toUpperCase();
+                document.getElementById("lstCategory").appendChild(option);
+            })
+          })
+        }
+
+        function Loadproducts(url){
+            document.querySelector("main").innerHTML= "";
+            fetch(url)
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(products){
+                products.map(function(product){
+                   var card = document.createElement("div");
+                   card.className= "card m-2 p-2";
+                   card.style.width= "200px";
+                   card.innerHTML =`
+                   <img src=${product.image} height= "100" class= "card-image-top">
+                   <div class= "card-header" style="height:110px">
+                     ${product.title}
+                   </div>
+                   <div class="card-body">
+                     <dl>
+                        <dt>price</dt>
+                        <dd>${product.price}</dd>
+                        <dt>Rating</dt>
+                        <dd>${product.rating.rate}<span class="bi bi-star-fill text-success"></span></dd>
+                     </dl>
+                   </div>
+                   <div class="card-footer">
+                     <button onClick="AddClick(${product.id})" class="btn btn-warning w-100 bi bi-cart4">Add to Cart</button>
+                   </div>
+                   `;
+                   document.querySelector("main").appendChild(card);
+                })
+            })
+        }
+
+       function bodyload(){
+          LoadCategory();
+          Loadproducts(`https://fakestoreapi.com/products`);
+          GetCartCount();
+       }
+        
+       function ChangeCategories(){
+        var categoryName = document.getElementById("lstCategory").value;
+        if(categoryName==="all"){
+             Loadproducts(`https://fakestoreapi.com/products`);
+        }else{
+             Loadproducts(`https://fakestoreapi.com/products/category/${categoryName}`);
+        }
+       }
+
+       var cartItem = [];
+       function GetCartCount(){
+        document.getElementById("lblCount").innerHTML = cartItem.length;
+       }
+
+
+       function AddClick(id){
+         fetch(`https://fakestoreapi.com/products/${id}`)
+         .then(function(response){
+          return response.json();
+         })
+         .then(function(product){
+          alert(`${product.title}\nAdded to Cart`);
+          cartItem.push(product);
+          GetCartCount();
+         })
+       }
+
+       function ShowCartClick(){
+        document.querySelector("tbody").innerHTML = "";
+        cartItem.map(function(item){
+          var tr = document.createElement("tr");
+          var tdTitle = document.createElement("td");
+          var tdPrice = document.createElement("td");
+          var tdImage = document.createElement("td");
+
+          tdTitle.innerHTML = item.title;
+          tdPrice.innerHTML = item.price;
+          tdImage.innerHTML = `<img width="50" height="50" src=${item.image}>`;
+
+          tr.appendChild(tdTitle);
+          tr.appendChild(tdImage);
+          tr.appendChild(tdPrice);
+
+          document.querySelector("tbody").appendChild(tr);
+        })
+       }
+
+    </script>
+</head>
+<body class="container-fluid" onload="bodyload()">
+    <header class="p-3 d-flex justify-content-between bg-secondary text-white">
+      <div class="fs-4 fw-bold text-center">Fakestore Online shopping</div>
+      <button data-bs-target="#cart" data-bs-toggle="offcanvas" onclick="ShowCartClick()" class="btn btn-warning bi bi-cart4 position-relative"><span class="badge position-absolute bg-danger rounded rounded-circle" id="lblCount"></span></button>
+      <div class="offcanvas offcanvas-end" id="cart">
+          <div class="offcanvas-header">
+               <h3>Your Cart Items</h3>
+               <button class="btn btn-close" data-bs-dismiss="offcanvas"></button>
+          </div>
+          <div class="offcanvas-body">
+            <table class="table table-hover">
+                <thead>
+                  <tr>
+                     <th>Title</th>
+                     <th>Preview</th>
+                     <th>Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+          </div>
+      </div>
+    </header>
+    <section class="row mt-3">
+      <nav class="col-2">
+       <label class="fw-bold form-label"> Select Category</label>
+       <select onchange="ChangeCategories()" class="form-select" id="lstCategory">
+
+       </select>
+      </nav>
+      <main class="col-10 d-flex flex-wrap overflow-auto" style="height: 450px;">
+
+      </main>
+    </section>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <script>
+        var email = "satyam@gmail.com";
+        var mobile = "+919838202624";
+        var password = "satyam@123";
+        var flag = "";
+
+        function ToogleContainer(){
+            document.getElementById("userContainer").style.display = "none";
+            document.getElementById("pwContainer").style.display = "block";
+        }
+  
+        function VarifyPassword(){
+            var userid = document.getElementById("txtUserId").value;
+
+            if(email===userid){
+                flag = `Email Verified : Activation Link Will be Send your Email ${userid}`.fontcolor("blue");
+                  ToogleContainer();
+            }else if(mobile===userid){
+                flag = `Mobile Verified : OTP will be send your Phone No. ${userid}`.fontcolor("blue");
+                ToogleContainer();
+            }else{
+                document.getElementById("lblUserError").innerHTML = `${userid} Doesn't Exist`;
+            }
+        }
+
+        function LoginClick(){
+            var pwd = document.getElementById("txtPwd").value;
+            if(pwd===password){
+                document.write(`<h2>${flag}</h2>`)
+            }else{
+                document.getElementById("lblPwd").innerHTML = "Invalid Pssword";
+            }
+        }
+
+    </script>
+</head>
+<body class="container-fluid d-flex justify-content-center">
+    <div class="border border-2 rounded mt-4 p-4 border-secondary w-25">
+         <h1 class="bi bi-person-fill">Sign-In</h1>
+         <div id="userContainer">
+            <lebel class="form-label fw-bold">Email Or Mobile No.</lebel>
+            <div>
+                <input type="text" id="txtUserId" class="form-control">
+                <div id="lblUserError" class="text-danger"></div>
+            </div>  
+            <div class="mt-4">
+                <button onclick="VarifyPassword()" class="btn btn-warning w-100">Continue</button>
+            </div>
+         </div>
+          <div id="pwContainer" style="display: none;">
+            <lebel class="form-label fw-bold">pssword</lebel>
+            <div>
+                <input type="password" id="txtPwd" class="form-control">
+                <div id="lblPwd" class="text-danger"></div>
+            </div>  
+            <div class="mt-4">
+                <button onclick="LoginClick()" class="btn btn-warning w-100">Login</button>
+            </div>
+         </div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <title>Document</title>
+</head>
+<script>
+        function GetWeatherData(city){
+            document.getElementById("detailcontainer").style.display = "block";
+             var api_url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=3bc46b3a25d06c57c5df2da847e693bd&units=metric`;
+
+          fetch(api_url)
+          .then(function(response){
+            return response.json();
+          })
+          .then (function(data){
+            document.getElementById("lblcity").innerHTML = data.name;
+            document.getElementById("lblTemp").innerHTML = data.main.temp.toFixed(0) + "&deg;";
+            document.getElementById("lblFeel").innerHTML = data.weather[0].main;
+            document.getElementById("lblWind").innerHTML = data.wind.speed + "KMPH";
+          })
+        }
+        function SearchClick(){
+            
+          var cityName = document.getElementById("txtcity").value;
+          GetWeatherData(cityName);
+        }
+         function GetWeather(){
+            GetWeatherData(document.getElementById("lstcity").value);
+         }
+    </script>
+<style>
+    header{
+        width: 100%;
+        min-height: 530px; 
+        height: auto;
+        position: relative;
+    }
+    header img{
+        width: 100%;
+        height: 550px;
+        object-fit: cover;
+        display: block;
+    }
+    nav{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0px;
+        background-color:gray;
+        font-size: larger;
+        z-index: 10;
+    }
+ .logo img{
+    height: 60px;
+    width: 70px;
+    object-fit: contain;
+    border-radius: 5px;
+ }
+ .menu{
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+ }
+ .menu li{
+    margin-left: 25px;
+    background-color:rgba(0, 0, 0,0.6);
+    padding: 10px;
+    box-shadow: 2px 2px;
+ }
+ .menu li a{
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+    display: flex;
+    gap: 4px;
+ }
+ .menu li a:hover{
+    color: yellow;
+ }
+ .box-contain1{
+    height:50px;
+    width: 200px;
+    margin-top: 360px;
+    margin-left: 490px;
+    background-color:rgba(0, 0, 0,0);
+    position:absolute;
+    top: 25%;
+    left: 5%;    
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+ }
+
+main{
+    height: 500px;
+    width: 100%;
+    justify-content: space-between ;
+    display: grid;
+    border: 2px black;
+    background-color: red;
+}
+ 
+</style>
+<body>
+    <header class="mt-1">
+        <nav>
+            <div class="logo">
+                <img src="./src/img/my-img.jpeg">
+            </div>
+            <ul class="menu">
+                <li><a class="bi bi-house-exclamation" href="#">Home</a></li>
+                <li><a class="bi bi-info-circle-fill" href="#">About</a></li>
+                <li><a class="bi bi-projector-fill" href="#">Project</a></li>
+                <li><a class="bi bi-phone-vibrate-fill" href="#">Contact</a></li>
+                <li><a class="bi bi-linkedin" href="#">LinkedIn</a></li>
+            </ul>
+        </nav>
+       <img src="./src/img/my bannner.jpg">
+       <div class="box-contain1">
+          <a class="btn btn-danger p-1 ">View My Work</a>
+          <a class="btn btn-danger">Contact</a>
+       </div>
+       </div>
+    </header>
+    <main>
+        <div class="row">
+          <div class="col-4 bg-dark">column-1</div>
+          <div class="col-4 bg-info">column-2</div>
+          <div class="col-4 bg-secondary">column-3</div>
+        </div>
+    </main>
+</body>
+</html>

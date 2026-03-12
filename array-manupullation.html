@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <script src="./script/array.js"></script>
+</head>
+<style>
+    
+</style>
+<body class="container-fluid" onload="bodyload()">
+    <header class="bg-secondary text-white py-3">
+        <h3 class="text-center">To-Do</h3>
+        <p class="text-center">Your Appointments</p>
+    </header>
+    <div class="mt-3 w-50">
+       <div class="input-group">
+        <input type="text" id="txtTask" placeholder="New Appointment" class="form-control">
+        <button onclick="AddClick()" class="bi bi-calendar-date btn btn-primary"> Add </button>
+       </div>
+       <div class="my-4">
+          <label class="form-label fw-bold">Your Appointments <button onclick="SortAsc()" class="bi bi-sort-alpha-down btn btn-success"></button> <button onclick="SortDesc()" class="bi bi-sort-alpha-up btn btn-success"></button> </label>
+          <select class="form-select" size="3" id="lstAppointments">
+
+          </select>
+          <label id="lblCount" class="form-label fw-bold"></label>
+       </div>
+       <div class="mt-3">
+            <button onclick="EditClick()" data-bs-target="#edit" data-bs-toggle="modal" class="btn btn-warning bi bi-pen-fill"> Edit </button>
+            <div class="modal fade" id="edit">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4>Edit Appointment</h4>
+                            <button class="btn btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="text" id="txtEdit" class="form-control">
+                        </div>
+                        <div class="modal-footer">
+                            <button data-bs-dismiss="modal" onclick="SaveClick()" class="btn btn-success">Save Appointment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="DeleteClick()" class="btn btn-danger bi bi-trash-fill"> Delete </button>
+            <button onclick="ClearAll()" class="btn btn-outline-danger bi bi-trash-fill"> Clear All </button>
+       </div>
+    </div>
+</body>
+</html>

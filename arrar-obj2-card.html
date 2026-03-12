@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <title>Document</title>
+    <script>
+        var cources = [
+            {
+                Title:"Java",
+                faculty:"John",
+                duration:"3 Month",
+                fee:2500,
+                image:"../src/img/java.png"
+            },
+            {
+                Title:"Python",
+                faculty:"Dneyal",
+                duration:"2 Month",
+                fee:2200,
+                image:"../src/img/python.png"
+            }
+        ]
+        function bodyload(){
+            cources.map(function(course){
+                var div= document.createElement("div");
+                div.className= "card m-2 p-2 ";
+                div.style.width= "300px";
+                div.innerHTML= `
+                   <img src= ${course.image} class="card-img-top" height="200">
+                   <div class="card-header">
+                    <h4>${course.Title}</h4>
+                    <p>By Mr.${course.faculty}</p>
+                    </div>
+                    <div class="card-body">
+                        <dl>
+                            <dt>Duration</dt>
+                            <dd>${course.duration}</dd>
+                            <dt>fee</dt>
+                            <dd>${course.fee}</dd>
+                        </dl>
+                    </div>
+                    <div class="card-footer">
+                      <button class="btn btn-primary w-100">Join Course</button>
+                    </div>
+                `;
+
+
+                document.querySelector("main").appendChild(div);
+
+            })
+        }
+    </script>
+</head>
+<body class="container-fluid " onload="bodyload()">
+    <h2>Cources</h2>
+    <main class="d-flex">
+
+    </main>
+</body>
+</html>

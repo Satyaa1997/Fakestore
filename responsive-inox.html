@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css" />
+  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+  <script src="../Src/Script/inox movie.js"></script>
+  <title>Document</title>
+</head>
+<body class="container-fluid">
+
+  <div class="text-center my-3">
+    <button id="btnQuickBooking" data-bs-toggle="modal" data-bs-target="#booking" class="btn btn-primary">
+      Quick Booking
+    </button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="booking">
+    <div class="modal-dialog modal-fullscreen">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="title">Quick Booking</h3>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="container-fluid">
+            <div class="row g-3">
+              <div class="col-12 col-md-3">
+                <select id="lstMovies" class="form-select">
+                  <option>Select Movie</option>
+                  <option>Jaat</option>
+                  <option>Kesari-2</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-3">
+                <select id="lstDate" class="form-select">
+                  <option>Select Date</option>
+                  <option>1 May</option>
+                  <option>2 May</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-3">
+                <select id="lstCinema" class="form-select">
+                  <option>Select Cinema</option>
+                  <option>PVR</option>
+                  <option>3D-INOX</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-3">
+                <select id="lstTime" class="form-select">
+                  <option>Select Time</option>
+                  <option>19:30</option>
+                  <option>22:30</option>
+                </select>
+              </div>
+              <div class="col-12 text-center">
+                <button id="btnbook" onclick="BookClick()" data-bs-dismiss="modal" class="btn btn-primary mt-2">
+                  Book
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div id="summaryContainer" class="container my-4" style="max-width: 400px; display: none;">
+    <h3 class="text-center">Booking Summary</h3>
+    <img id="imgPoster" width="100%" height="250" class="img-fluid mb-3" />
+    <dl class="row">
+      <dt class="col-4">Movies</dt>
+      <dd class="col-8" id="lblMovies"></dd>
+
+      <dt class="col-4">Date</dt>
+      <dd class="col-8" id="lblDate"></dd>
+
+      <dt class="col-4">Cinema</dt>
+      <dd class="col-8" id="lblCinema"></dd>
+
+      <dt class="col-4">Time</dt>
+      <dd class="col-8" id="lblTime"></dd>
+    </dl>
+    <button onclick="Modifyclick()" data-bs-toggle="modal" data-bs-target="#booking" class="btn btn-warning w-100">
+      <i class="bi bi-pen-fill"></i> Modify Booking
+    </button>
+  </div>
+
+</body>
+</html>

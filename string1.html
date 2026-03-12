@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function VerifyName(){
+            var Username = document.getElementById("txtName").value;
+            var lblName = document.getElementById("lblName");
+
+            if(Username.length==0){
+                lblName.innerHTML = "Name Required".fontcolor('red').fontsize('10');
+            }else{
+                if(Username.length<4){
+                    lblName.innerHTML = "Name To Short".fontcolor('yellow').fontsize('10');
+                }else{
+                    lblName.innerHTML = "";
+                }
+            }
+        }
+        function VarCap(){
+            var username = document.getElementById("txtName").value;
+        var firstCharCode = username.charCodeAt(0);
+        var lblName = document.getElementById("lblName");
+
+        if(firstCharCode>= 65 && firstCharCode<=90){
+            lblName.innerHTML ="You are Right Way Plz Continue..".fontcolor('green').fontsize(10);
+        }else{
+            lblName.innerHTML ="First Char Must be a Capital Letter".fontcolor('red').fontsize(10);
+        }
+        }
+    </script>
+</head>
+<body>
+    <dl>
+        <dt>User Name</dt>
+        <dd><input type="text" onblur="VerifyName()" onkeyup="VarCap()" id="txtName"</dd>
+        <dd id="lblName"></dd>
+    </dl>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="style sheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="style sheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+
+    <title>Document</title>
+    <script>
+        function bodyLoad(){
+          product = new URLSearchParams(location.search);
+          document.getElementById("lblName").textContent = product.get("Name");
+          document.getElementById("lblPrice").textContent = product.get("Price");
+          document.getElementById("lblCity").textContent = product.get("City"); 
+        }
+    </script>
+</head>
+<body onload="bodyLoad()">
+    <h1>Product Detail</h1>
+    <dl class="row">
+        <dt class="col-3">Product Detail</dt>
+        <dd class="col-9" id="lblName"></dd>
+        <dt class="col-3">Price</dt>
+        <dd class="col-9" id="lblPrice"></dd>
+        <dt class="col-3">Shipped To</dt>
+        <dd class="col-9" id="lblCity"></dd>
+    </dl>
+</body>
+</html>

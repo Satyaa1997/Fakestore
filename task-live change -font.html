@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <title>Document</title>
+    <script>
+      function UpdateText(){
+        var size  = document.getElementById("fontSize").value;
+        var color = document.getElementById("Colorpicker").value;
+        var style = document.getElementById("fontSelector").value;
+        var text  = document.getElementById("textInput").value;
+
+        document.getElementById("fontsizeValue").innerText = size + "em";
+
+        var preview = document.getElementById("Output");
+
+         preview.innerText = text;
+         preview.style.color = color;
+         preview.style.fontSize = size + "em";
+
+        if(style=="Bold"){
+          preview.style.fontWeight = "bold";
+          preview.style.fontStyle = "normal";
+        } else if(style=="Italic"){
+          preview.style.fontStyle = "italic";
+          preview.style.fontWeight = "normal";
+        } else{
+          preview.style.fontWeight = "normal";
+          preview.style.fontStyle = "normal";
+        }
+        
+      }
+    </script>
+
+</head>
+<body>
+  <div class="container-fluid justify-content-between d-flex">
+     <div class="col-6">
+        <h3>Format Text</h3>
+        <dl>
+            <dt>Font Size</dt>
+            <dd>1<input type="range" oninput="UpdateText()" id="fontSize" min="1" max="7" value="1">7</dd>
+            <span id="fontsizeValue"></span>
+        </dl>
+        <dl>
+          <dt>Font Color</dt>
+          <dd><input type="color" oninput="UpdateText()" id="Colorpicker" value="#000000"></dd>
+        </dl>
+        <dl>
+          <dt>Font Style</dt>
+          <dd>
+            <select id="fontSelector" onchange="UpdateText()">
+              <option>Select Font Style</option>
+              <option value="Bold">Bold</option>
+              <option value="Italic">Italic</option>
+            </select>
+          </dd>
+        </dl>
+        <dl>
+          <dt>Type Your Text</dt>
+          <dd><input type="text" onkeyup="UpdateText()" id="textInput" placeholder="Tpye Your Text" ></dd>
+        </dl>
+     </div>
+     <div class="col-6">
+        <div id="Output" style="height: 200px;"></div> 
+     </div>   
+  </div>
+</body>
+</html>

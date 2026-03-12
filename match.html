@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+         function VarifyPassword(){
+            var password = document.getElementById("txtPws").value;
+            var lblPwd = document.getElementById("lblPwd");
+            var regExp = /(\d{4}\W\D{4})/;
+
+           if(password.length==0){
+            lblPwd.innerHTML = "Password Required".fontcolor('red');
+           }else{
+             if(password.match(regExp)){
+                lblPwd.innerHTML = "Strong Password".fontcolor('green');
+            }else{
+                if(password.length<4){
+                    lblPwd.innerHTML ="Poor Password".fontcolor('red');
+                }else{
+                    if(password.length>9){
+                        lblPwd.innerHTML = "Password to High Length".fontcolor('red');
+
+                    }
+                }
+            }
+         }
+           }
+    </script>
+</head>
+<body>
+    <dl>
+        <dt>Input your Pasword To Verify</dt>
+        <dd><input type="password" onkeyup="VarifyPassword()" id="txtPws"></dd>
+        <dd id="lblPwd"></dd>
+    </dl>
+</body>
+</html>

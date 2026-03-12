@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <title>Verify Card</title>
+    <script>
+        function VarifyCard(){
+           var card = document.getElementById("txtId").value.trim();
+           var Cvv1 = document.getElementById("txtCvv").value.trim();
+           var pattern = /^\d{12}$/; 
+           var cvv = /^\d{3}$/;
+           if(pattern.test(card)){
+             document.getElementById("txtCvv").disabled= false;
+           }else{
+            document.getElementById("txtCvv").disabled= true;
+            document.getElementById("year").disabled= true;
+           }if(cvv.test(Cvv1)){
+            document.getElementById("year").disabled= false;
+           }else{
+            document.getElementById("year").disabled= true;
+           }
+        }
+
+
+        function payNow(){
+            var card = document.getElementById("txtId").value.trim();
+            var Cvv1 = document.getElementById("txtCvv").value.trim();
+            var year = document.getElementById("year").value;
+
+            if(card.match(/^\d{12}$/) && Cvv1.match(/^\d{3}$/) && year !=="Select Year"){
+                document.getElementById("result").innerHTML= "Payment Successful !".fontcolor("green");
+            }else{
+                document.getElementById("result").innerHTML= "Please Fill Valid Details".fontcolor("red");
+            }
+        }
+    </script>
+</head>
+<body>
+   <div class="container-fluid">
+    <dl>
+            <dt>Card Number</dt>
+            <dd><input type="text" onblur="VarifyCard()" id="txtId" placeholder="1234 5678 9101" ></dd>
+            <dt>Cvv</dt>
+            <dd><input type="text" id="txtCvv" onblur="VarifyCard()" placeholder="123" disabled></dd>
+            <dt>Select Expiry</dt>
+            <dd >
+                <select id="year" disabled>
+                    <option>Select Year</option>
+                    <option>2025</option>
+                    <option>2026</option>
+                    <option>2027</option>
+                </select>
+            </dd>
+           
+        </dl>
+        <div>
+          <button onclick="payNow()" class="btn btn-success" >Pay</button>
+        </div>
+        <div id="result" class="fw-bold text-lg-center"></div>
+   </div>
+</body>
+</html>

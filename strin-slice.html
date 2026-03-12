@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function VideoWatch(){
+            var url = document.getElementById("txtUrl").value;
+            var code = url.slice(url.indexOf("=")+1);
+            var embedurl = `https://youtube.com/embed/${code}`;
+            document.getElementById("VideoUrl").src = embedurl;
+        }
+    </script>
+</head>
+<body>
+    <dl>
+        <dt>Video Url</dt>
+        <dd><input type="text" id="txtUrl" onclick="VideoWatch()" size="30" placeholder="URL"><button>Watch</button></dd>
+        <dt>Preview</dt>
+        <iframe width="600" height="300" id="VideoUrl"></iframe>
+    </dl>
+</body>
+</html>

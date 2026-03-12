@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <title>Document</title>
+    <script>
+        var cources = [
+            {
+                Title:"Java",
+                faculty:"John",
+                duration:"3 Month",
+                fee:2500,
+                image:"../src/img/java.png"
+            },
+            {
+                Title:"Python",
+                faculty:"Dneyal",
+                duration:"2 Month",
+                fee:2200,
+                image:"../src/img/python.png"
+            }
+        ]
+        function bodyload(){
+            cources.map(function(course){
+                var tr= document.createElement("tr");
+                var tdTitle= document.createElement("td");
+                var tdduration= document.createElement("td");
+                var tdfaculty= document.createElement("td");
+                var tdfee= document.createElement("td");
+                var tdimage= document.createElement("td")
+
+                tdTitle.textContent= course.Title;
+                tdduration.textContent= course.duration;
+                tdfee.textContent= course.fee;
+                tdfaculty.textContent= course.faculty;
+                tdimage.innerHTML= `<img src= "${course.image}" width="100" height="100">`;
+
+                tr.appendChild(tdimage);
+                tr.appendChild(tdTitle);
+                tr.appendChild(tdfaculty);
+                tr.appendChild(tdduration);
+                tr.appendChild(tdfee);
+
+                document.querySelector("tbody").appendChild(tr);
+
+            })
+        }
+    </script>
+</head>
+<body class="container-fluid " onload="bodyload()">
+    <h2>Cources</h2>
+    <table class="table table-hover">
+      <thead>
+        <tr>
+            <th>Preview</th>
+            <th>Title</th>
+            <th>Faculty</th>
+            <th>Duration</th>
+            <th>Fee</th>
+        </tr>
+      </thead>
+      <tbody>
+
+      </tbody>
+    </table>
+</body>
+</html>

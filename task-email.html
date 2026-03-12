@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function ValidEmail(){
+             var userName = "david_nit"; 
+             var email = document.getElementById("txtId").value;
+             var lblemail = document.getElementById("lblemail");
+             
+             if(email==userName){
+                lblemail.innerHTML="good".fontcolor('green');
+             }else{
+                lblemail.innerHTML="Invalid Domain".fontcolor('red').fontsize('6');
+             }
+        }
+        function EmailDomain(){
+            var domain = document.getElementById("txtId").value;
+            var lblmail = document.getElementById("lblemail");
+
+            if(domain.endsWith("@gmail.com")){
+                lblmail.innerHTML= "good".fontcolor('green').fontsize('6');
+            }else{
+                lblmail.innerHTML="Invalid Email".fontcolor('red').fontsize('6');
+            }
+        }
+    </script>
+</head>
+<body>
+    <dl>
+        <dt>Enter Your Email</dt>
+        <dd><input type="text" onkeyup="ValidEmail()" onblur="EmailDomain()" id="txtId"></dd>
+        <dd id="lblemail"></dd>
+    </dl>
+</body>
+</html>

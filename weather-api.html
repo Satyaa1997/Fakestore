@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+<link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+<title>Document</title>
+<style>
+    .weather-content{
+        height: 400px;
+        width: 400px;
+        border: 2px solid black;
+        background-image: url("./src/img/weather2.jpg");
+        background-size: cover;
+    }
+</style>
+<script>
+    function SearchClick(){
+          document.getElementById("detailContainer").style.display = "block";
+
+        var cityName = document.getElementById("txtCity").value;
+        var api_url = `https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=3bc46b3a25d06c57c5df2da847e693bd&units=metric`;
+       
+
+        fetch(api_url)
+        .then(function(response){
+            return response.json();
+        })
+        .then(function(data){
+         document.getElementById("lblCity").innerHTML = data.name;
+         document.getElementById("lblTemp").innerHTML = data.main.temp.toFixed(0) + "&deg;";
+         document.getElementById("lblHaze").innerHTML = data.weather[0].main;
+         document.getElementById("lblWind").innerHTML = data.wind.speed +"KMPH";
+         document.getElementById("lblPre").innerHTML = `<i class ="bi bi-speedometer2"></i>Pressure :${data.main.pressure} hPa`;
+         document.getElementById("lblHum").innerHTML = `<i class ="bi bi-droplet-half"></i>Humidity :${data.main.humidity} %`;
+
+           function convertUnixTime(unix){
+                let date = new Date(unix * 1000); 
+                return date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            }
+
+            let sunrise = convertUnixTime(data.sys.sunrise);
+            let sunset = convertUnixTime(data.sys.sunset);
+
+            document.getElementById("lblSunrise").innerHTML = `<i class="bi bi-sunrise-fill"></i> Sunrise: ${sunrise}`;
+            document.getElementById("lblSunset").innerHTML = `<i class="bi bi-sunset-fill"></i> Sunset: ${sunset}`;
+    
+        })
+    }
+</script>
+</head>
+<body class="container-fluid d-flex justify-content-center align-items-center">
+    <div>
+        <div class="weather-content mt-4 rounded-3">
+           <div class="noshade p-4">
+             <div>
+                <div class="input-group">
+                 <input type="text" placeholder="your city name" class=" w-50 form-control" id="txtCity">
+                 <button onclick="SearchClick()" class="bi bi-search btn btn-warning"></button>
+                </div>
+             </div>
+             <div id="detailContainer" class="mt-4 text-white" style="display: none;">
+                <div id="lblCity" class="my-4 fs-3 fw-bold"></div>
+                <div>
+                    <span class="bi bi-cloud-haze-fill fs-1"></span>
+                    <span id="lblTemp" class="fs-1 fw-bold"></span>
+                </div>
+                <div id="lblHaze" class="d-inline">
+
+                </div>
+                <span id="lblWind"></span>
+                <div id="lblPre" class="mt-2"></div>
+                <div id="lblHum"></div>
+                <div id="lblSunrise"></div>
+                <div id="lblSunset"></div>
+             </div>
+           </div>
+        </div>
+    </div>
+</body>
+</html>

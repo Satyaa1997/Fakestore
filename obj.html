@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Manupulation</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+   <script>
+     
+        var iphone = {
+            title : "Iphone 16 pro ,128GB",
+            price : 75000 ,
+            rating :{rate:4.6, ratings:10258, review:458},
+            image:"./src/img/iphone.JPG",
+            offers:[
+                "Bank Offer5% cashback on Flipkart Axis Bank Credit Card upto ₹4,000 per statement quarterT&C",
+                "Bank Offer5% cashback on Flipkart SBI Credit Card upto ₹4,000 per calendar quarterT&C",
+                "Bank Offer5% cashback on Axis Bank Flipkart Debit CardT&C",
+                "Bank Offer5% cashback on Flipkart Axis Bank Credit Card upto ₹4,000 per statement quarterT&C",
+                "Bank Offer5% cashback on Flipkart SBI Credit Card upto ₹4,000 per calendar quarterT&C",
+                "Bank Offer5% cashback on Axis Bank Flipkart Debit CardT&C"
+            ]
+        }
+      function bodyLoad(){
+        document.getElementById("imgProduct").src = iphone.image;
+        document.getElementById("lblTitle").textContent = iphone.title;
+        document.getElementById("lblRating").innerHTML = `<span class="badge bg-success rounded rounded-1">${iphone.rating.rate}<span class="bi bi-star-fill"></span></span><span class="fw-bold text-secondary">${iphone.rating.ratings.toLocaleString()} ratings & ${iphone.rating.review} review</span>`;
+        document.getElementById("lblPrice").innerHTML = "&#8377;"+ iphone.price.toLocaleString('en');
+              
+
+        iphone.offers.map(function(offer){
+            var li= document.createElement("li");
+            li.className= "my-3 bi bi-tag-fill text-success";
+            li.innerHTML =`<span class="text-secondary">${offer}</span>`;
+            document.querySelector("ul").appendChild(li);
+        })
+    }
+
+   </script>
+</head>
+<body onload="bodyLoad()" class="container-fluid">
+    <div class="row mt-4">
+        <div class="col-3">
+          <img id="imgProduct" width="100%">
+        </div>
+        <div class="col-9">
+          <div class="fs-4 fw-bold" id="lblTitle"></div>
+          <div class="mt-2" id="lblRating"></div>
+          <div class="mt-4 fs-2 fw-bold" id="lblPrice"></div>
+          <div>
+             <h5>Available Offer</h5>
+             <ul class="list-unstyled">
+               
+             </ul>
+          </div>
+        </div>
+    </div>
+    
+</body>
+</html>
